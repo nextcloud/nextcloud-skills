@@ -253,8 +253,8 @@ GPU: add `--compute_device cuda` (NVIDIA) or `--compute_device rocm` (AMD) to an
 ### Docker Socket Proxy on NC36
 
 NC36 refuses new DSP daemons. `occ app_api:daemon:register` exits 1 with
-``Value error: Docker Socket Proxy is no longer supported, a `docker-install` daemon requires --harp.``, also
-when a daemon with that name already exists, so a script that re-registers one now fails instead of skipping.
+``Value error: Docker Socket Proxy is no longer supported, a `docker-install` daemon requires --harp.``; for a
+name that already exists it still prints "Registration skipped ..." and exits 0, so re-registering scripts keep working.
 The admin settings refuse them too and no longer offer the DSP templates. NC33 to NC35 still register them
 (NC34 and NC35 with a deprecation warning).
 
