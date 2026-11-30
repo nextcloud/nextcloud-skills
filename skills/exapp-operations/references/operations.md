@@ -358,7 +358,7 @@ Options:
 | Option | Meaning |
 |---|---|
 | `--net` | Docker network name (default `host`; `bridge` for `--k8s` daemons) |
-| `--haproxy_password` (NC33 to NC35) | Basic-auth password for a Docker Socket Proxy daemon (DSP only); removed in NC36 |
+| `--haproxy_password` (NC33 to NC35) | Basic-auth password for a Docker Socket Proxy daemon (DSP only); ignored in NC36 |
 | `--compute_device` | `cpu`, `cuda`, or `rocm` |
 | `--set-default` | Store as the default daemon (app config key `default_daemon_config`) |
 | `--harp` | Use HaRP for all Docker + ExApp communication |
@@ -575,7 +575,7 @@ in which major.
 | HaRP daemon | yes | yes | yes | yes, the only Docker daemon |
 | Legacy DSP (`docker-install`, no `--harp`) | yes, no deprecation warning | yes, deprecation warning | yes, deprecation warning | refused; existing ones stay, unmanaged |
 | Kubernetes (`kubernetes-install`, `--k8s*`) | no | yes | yes | yes |
-| `daemon:register` options | 9 (Docker/HaRP options, no `--k8s*`) | 16 (adds `--k8s*`) | 16 | 15 (drops `--haproxy_password`) |
+| `daemon:register` options | 9 (Docker/HaRP options, no `--k8s*`) | 16 (adds `--k8s*`) | 16 | 16 (`--haproxy_password` ignored) |
 | AIO auto-daemon | `docker_aio` + `harp_aio` (neither deprecated) | `docker_aio` deprecated, `harp_aio` | `harp_aio` (`docker_aio` deprecated) | `harp_aio` only |
 | Connection/HaRP setup checks | `DaemonCheck`, `HarpVersionCheck` | same | same | adds `DockerSocketProxyCheck` |
 | ExApp-surfaced setup checks | no | no | yes | yes |
