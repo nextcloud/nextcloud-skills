@@ -547,6 +547,10 @@ of this contract in any language, with a reference app:
 - **HaRP not routing / 502**: wrong `--harp_frp_address`/port (default `8782` not reachable), or the reverse
   proxy is not forwarding `/exapps/` to HaRP `:8780`, or `net=host` was combined with HaRP direct mode. Check
   HaRP container logs.
+- **ExApp stuck deploying, no buttons in the app management**: the occ process deploying it was killed (container
+  restart, OOM). On NC36 `ExAppInitStatusCheckJob` marks the deployment failed after `deploy_timeout` minutes
+  (default 90), then the app management offers Remove; sooner, or on older versions,
+  `occ app_api:app:unregister <appid>` removes it.
 - **ExApp unhealthy / stuck initializing**: `ExAppInitStatusCheckJob` tracks init state. Check the ExApp
   container logs and confirm `nextcloud_url` (and HaRP's `NC_INSTANCE_URL`) is reachable from the ExApp side.
 - **`HarpVersionCheck` warns**: the HaRP container is older than the minimum supported version; update the
