@@ -548,9 +548,9 @@ of this contract in any language, with a reference app:
   proxy is not forwarding `/exapps/` to HaRP `:8780`, or `net=host` was combined with HaRP direct mode. Check
   HaRP container logs.
 - **ExApp stuck deploying, no buttons in the app management**: the occ process deploying it was killed (container
-  restart, OOM). On NC36 `ExAppInitStatusCheckJob` marks the deployment failed after `deploy_timeout` minutes
-  (default 90), then the app management offers Remove; sooner, or on older versions,
-  `occ app_api:app:unregister <appid>` removes it.
+  restart, OOM). From NC33.0.13, NC34.0.8, NC35.0.5 and on NC36 `ExAppInitStatusCheckJob` marks the deployment
+  failed after `deploy_timeout` minutes (default 90), then the app management offers Remove; sooner, or on older
+  versions, `occ app_api:app:unregister <appid>` removes it.
 - **ExApp unhealthy / stuck initializing**: `ExAppInitStatusCheckJob` tracks init state. Check the ExApp
   container logs and confirm `nextcloud_url` (and HaRP's `NC_INSTANCE_URL`) is reachable from the ExApp side.
 - **`HarpVersionCheck` warns**: the HaRP container is older than the minimum supported version; update the
