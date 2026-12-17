@@ -17,7 +17,7 @@
         "@nextcloud/vite-config": "^2.5.4",
         "@playwright/test": "^1.62.1",
         "typescript": "^5.9.3",
-        "vite": "^7.3.7"
+        "vite": "^7.3.8"
     },
     "type": "module",
     "dependencies": {
